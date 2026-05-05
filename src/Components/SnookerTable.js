@@ -14,6 +14,7 @@ import red from "../assets/Red50.png"
 export default function SnookerTable(props) {
     const game = props.props;
     const showEndVisit = game.rules.enforced;
+    const ballGroupOffset = { mt: "-5px" };
 
    
 
@@ -30,13 +31,11 @@ export default function SnookerTable(props) {
             alignItems={"center"}
             mt={8}
         >
-            {showEndVisit &&
-                <Grid item sx={{mb: 2}}>
-                    <button className="paper-btn-fouls" onClick={props.onEndVisit}>
-                        No Pot / End Visit
-                    </button>
-                </Grid>
-            }
+            <Grid item sx={{mb: 2, visibility: showEndVisit ? "visible" : "hidden"}}>
+                <button className="paper-btn-fouls" onClick={props.onEndVisit} disabled={!showEndVisit}>
+                    No Pot / End Visit
+                </button>
+            </Grid>
 
             <Grid
             item
@@ -44,6 +43,7 @@ export default function SnookerTable(props) {
             direction={"row"}
             justifyContent={"center"}
             alignItems={"center"}
+            sx={ballGroupOffset}
             >
             <Grid item sx={{}}>  
                 {props.props.totalBalls.yellow &&
@@ -75,6 +75,7 @@ export default function SnookerTable(props) {
         container 
         direction="column"
         alignItems={"center"}
+        sx={ballGroupOffset}
         >
             <Grid item  sx={{mt:10.5}}> 
                 {props.props.totalBalls.blue &&

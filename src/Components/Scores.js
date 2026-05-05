@@ -41,36 +41,27 @@ export default function Scores(props) {
                             border: game.rules.enforced && game.rules.activePlayerId === game.player1.id ? "2px solid #6c844d" : "none"
                         }}>
                             <Typography variant="overline" display="block" gutterBottom>
-                            {game.player1.name} : {game.player1.points} ({game.player1.fouls})
+                            P1 : {game.player1.points} ({game.player1.fouls})
                             </Typography>
                         </Paper>
                     </Grid>
-
-                    <Grid item xs={4.5} m={0.2} ml={1} sx={{maxHeight:39}}> 
+                    <Grid item xs={4.5} m={0.2} mr={1}>
                         <Paper elevation={6} sx={{
+                            maxHeight:39,
                             border: game.rules.enforced && game.rules.activePlayerId === game.player2.id ? "2px solid #6c844d" : "none"
                         }}>
                             <Typography variant="overline" display="block" gutterBottom>
-                            {game.player2.name} : {game.player2.points} ({game.player2.fouls})
+                            P2 : {game.player2.points} ({game.player2.fouls})
                             </Typography>
-
                         </Paper>
                     </Grid>
 
                     <Grid item xs={11.5} m={0.2}>
                         <Paper elevation={1} sx={{padding: 0.5}}>
-                            <Tooltip title="Enforce Rules validates the next legal snooker ball, removes final colors in order, awards foul points to the opponent, and tracks fouls. Turn it off anytime for arcade score editing.">
-                                <button className="paper-btn-fouls" onClick={game.toggleRuleEnforcement}>
+                                <button className="paper-btn-fouls2" onClick={game.toggleRuleEnforcement}>
                                     Enforce Rules: {game.rules.enforced ? "On" : "Off"} <InfoOutlinedIcon sx={{fontSize: 16, verticalAlign: "text-bottom"}} />
                                 </button>
-                            </Tooltip>
-                            {game.rules.enforced &&
-                                <>
-                                    <Typography variant="caption" display="block">
-                                        Turn: {activePlayerName} | Next: {props.requiredBall}
-                                    </Typography>
-                                </>
-                            }
+                          
                         </Paper>
                     </Grid>
             </Grid>

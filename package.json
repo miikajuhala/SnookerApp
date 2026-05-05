@@ -1,8 +1,11 @@
 {
-  "name": "willitrain",
+  "name": "snooker",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@capacitor/android": "^7.6.2",
+    "@capacitor/core": "^7.6.2",
+    "@capacitor/ios": "^7.6.2",
     "@emotion/react": "^11.7.1",
     "@emotion/styled": "^11.6.0",
     "@fortawesome/fontawesome-svg-core": "^1.3.0",
@@ -32,6 +35,11 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "cap": "cap",
+    "cap:copy": "npm run build && cap copy",
+    "cap:sync": "npm run build && cap sync",
+    "cap:add:android": "cap add android",
+    "cap:add:ios": "cap add ios",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -52,5 +60,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.2"
   }
 }

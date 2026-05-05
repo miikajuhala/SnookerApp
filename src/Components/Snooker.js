@@ -118,12 +118,17 @@ export default function Snooker(props) {
             const opponent = getOpponent(player, props.player1, props.player2);
             const setOpponent = getOpponentSetter(player, props.setPlayer1, props.setPlayer2);
             const foulPoints = Math.max(4, points || 4);
+            const nextBalls = {
+                ...props.totalBalls,
+                nextShot: getNextShotAfterVisitEnds(props.totalBalls),
+            };
 
             props.setundo(undoState);
+            props.settotalBalls(nextBalls);
             setplayer({...player, fouls: player.fouls + 1});
             setOpponent({...opponent, points: opponent.points + foulPoints});
             props.setRules({...props.rules, activePlayerId: opponent.id});
-            showMessage(message+" Foul: "+foulPoints+" points to "+opponent.name, "warning");
+            showMessage(message+" Foul: "+foulPoints+" points to "+opponent.name+". Next: "+getRequiredBallText(nextBalls), "warning");
         }
 
         if(props.rules.enforced){

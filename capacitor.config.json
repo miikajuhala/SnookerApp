@@ -1,0 +1,8 @@
+{
+  "appId": "com.miikajuhala.snookerapp",
+  "appName": "Snooker",
+  "webDir": "build",
+  "server": {
+    "androidScheme": "https"
+  }
+}

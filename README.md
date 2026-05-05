@@ -19,6 +19,28 @@ https://user-images.githubusercontent.com/77334107/199263270-af002a5b-02a8-4920-
 
 -----------------------------------------------------
 
+# Mobile app builds
+
+This project is wrapped with Capacitor for Android and iOS app builds.
+
+## Capacitor commands
+
+### `npm run cap:sync`
+
+Builds the React app and syncs the generated web assets into the native Android and iOS projects.
+
+### `npx cap open android`
+
+Opens the Android project in Android Studio.
+
+### `npx cap open ios`
+
+Opens the iOS project in Xcode. This requires macOS, Xcode, and CocoaPods.
+
+The native app id is `com.miikajuhala.snookerapp` and the app display name is `Snooker`.
+
+-----------------------------------------------------
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
