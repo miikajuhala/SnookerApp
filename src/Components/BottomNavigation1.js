@@ -1,7 +1,7 @@
 
 import * as React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSearch, faHome, faHistory } from '@fortawesome/free-solid-svg-icons';
+import { faCircle, faHome, faHistory } from '@fortawesome/free-solid-svg-icons';
 import { Nav, NavItem } from 'reactstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { NavLink } from 'react-router-dom';
@@ -14,7 +14,7 @@ const tabs = [{
   label: "Home"
 },{
   route: "/snooker",
-  icon: faSearch,
+    icon: faCircle,
   label: "Snooker"
 },{
   route: "/results",

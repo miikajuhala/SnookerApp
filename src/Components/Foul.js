@@ -30,30 +30,37 @@ export default function Foul(props) {
         
     <>
     {/* Scores and additional information gridbox */}
-    <Grid 
+    <Grid
         container
-        direction={"row"}
+        direction={"column"}
         justifyContent={"center"}
         alignItems={"center"}
         textAlign={"center"}
         mb={0}
         sx={{
-            height: '5%',
             width: '100%',
             fontWeight: 'medium',
-    }}>
+        }}>
 
-            <Grid item xs={12} sx={{mb: 1}}>
-                <Paper elevation={3} sx={{padding: 1, textAlign: "center"}}>
-                    <Typography variant="caption" display="block">
-                        Drag foul points to the player who fouled
+            <Grid item sx={{mb: 0.5}}>
+                <Paper elevation={3} className="foul-highlight-panel foul-title-panel" sx={{textAlign: "center"}}>
+                    <Typography variant="caption" display="block" className="foul-highlight-text">
+                        Fouls
                     </Typography>
                 </Paper>
             </Grid>
 
+            <Grid
+                item
+                container
+                direction={"row"}
+                justifyContent={"center"}
+                alignItems={"center"}
+                sx={{width: '100%', mb: 1}}
+            >
                 <Grid item xs={2} >
                     <DragDropContainer targetKey="foo" dragData={{points: 4, amount:1, type: "foul"}} >
-                        <Paper elevation={6} sx={{minWidth:55}}>
+                        <Paper elevation={6} className="foul-highlight-panel" sx={{minWidth:55}}>
                             <Typography variant="overline" display="block" gutterBottom >
                             +4
                             </Typography>
@@ -62,7 +69,7 @@ export default function Foul(props) {
                 </Grid>
                 <Grid item xs={2}>
                     <DragDropContainer targetKey="foo" dragData={{points: 5, amount:1, type: "foul"}} >
-                        <Paper elevation={6}  sx={{minWidth:55}}>
+                        <Paper elevation={6} className="foul-highlight-panel"  sx={{minWidth:55}}>
                             <Typography variant="overline" display="block" gutterBottom>
                             +5
                             </Typography>
@@ -78,7 +85,7 @@ export default function Foul(props) {
 
                 <Grid item xs={2}>
                     <DragDropContainer targetKey="foo" dragData={{points: 6, amount:1,type: "foul"}} >
-                        <Paper elevation={6}  sx={{minWidth:55}}>
+                        <Paper elevation={6} className="foul-highlight-panel"  sx={{minWidth:55}}>
                             <Typography variant="overline" display="block" gutterBottom>
                             +6
                             </Typography>
@@ -87,18 +94,23 @@ export default function Foul(props) {
                 </Grid>
                 <Grid item xs={2}>
                     <DragDropContainer targetKey="foo" dragData={{points: 7, amount:1, type: "foul"}} >
-                        <Paper elevation={6}  sx={{minWidth:55}}>
+                        <Paper elevation={6} className="foul-highlight-panel"  sx={{minWidth:55}}>
                             <Typography variant="overline" display="block" gutterBottom>
                             +7
                             </Typography>
                         </Paper>
                     </DragDropContainer>
                 </Grid>
+            </Grid>
 
-
-            
-        
-
+            <Grid
+                item
+                container
+                direction={"row"}
+                justifyContent={"center"}
+                alignItems={"center"}
+                sx={{width: '100%'}}
+            >
             {/* undo, restart, save game buttons */}
             <Grid item xs={3}  sx={{mb:1}}>
                 {/* <Paper elevation={6}> */}
@@ -106,7 +118,7 @@ export default function Foul(props) {
                     onClick={()=>props.undoRecent()}>
                         Undo
                     </Button> */}
-                    <input onClick={()=>props.undoRecent()} type="button" class="paper-btn-fouls textfont h3" value="Undo"/>
+                    <input onClick={()=>props.undoRecent()} type="button" className="paper-btn-fouls textfont h3" value="Undo"/>
                 {/* </Paper> */}
             </Grid>
             <Grid item xs={3} marginLeft={1.5} marginRight={1.5}  sx={{mb:1}}>
@@ -114,7 +126,7 @@ export default function Foul(props) {
                     {/* <Button variant="overline"  sx={{textTransform: "none"}} onClick={props.restartGame}>
                         Restart 
                     </Button> */}
-                    <input onClick={()=>props.restartGame()} type="button" class="paper-btn-fouls textfont h3" value="Restart"/>
+                    <input onClick={()=>props.restartGame()} type="button" className="paper-btn-fouls textfont h3" value="Restart"/>
                 {/* </Paper> */}
             </Grid>
             <Grid item xs={3.4}  sx={{mb:1}}>
@@ -122,8 +134,9 @@ export default function Foul(props) {
                     {/* <Button variant="overline" sx={{textTransform: "none"}} onClick={handleOpen} >
                         Save Game
                     </Button> */}
-                    <input onClick={()=>handleOpen()} type="button" class="paper-btn-fouls textfont h3" value="Save Game"/>
+                    <input onClick={()=>handleOpen()} type="button" className="paper-btn-fouls textfont h3" value="Save Game"/>
                 {/* </Paper> */}
+            </Grid>
             </Grid>
 
         </Grid>
@@ -147,13 +160,13 @@ export default function Foul(props) {
 
                 <Box alignContent="right">
 
-                    <input type="button" value="Save" class="paper-btn-fouls" 
+                    <input type="button" value="Save" className="paper-btn-fouls" 
                     onClick={()=>{
                         props.saveGame()
                         handleClose()}
                     }/> 
                     
-                    <input onClick={handleClose} type="button" class="paper-btn-fouls" value="Close"/>
+                    <input onClick={handleClose} type="button" className="paper-btn-fouls" value="Close"/>
                     
                     
                 </Box>  

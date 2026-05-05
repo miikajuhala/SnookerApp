@@ -12,6 +12,8 @@ import pink from "../assets/Pink50.png"
 import red from "../assets/Red50.png"
 
 export default function SnookerTable(props) {
+    const game = props.props;
+    const showEndVisit = game.rules.enforced;
 
    
 
@@ -23,13 +25,27 @@ export default function SnookerTable(props) {
         {/* container for yellow, brown and green */}
         <Grid 
             container
+            direction={"column"}
+            justifyContent={"center"}
+            alignItems={"center"}
+            mt={8}
+        >
+            {showEndVisit &&
+                <Grid item sx={{mb: 2}}>
+                    <button className="paper-btn-fouls" onClick={props.onEndVisit}>
+                        No Pot / End Visit
+                    </button>
+                </Grid>
+            }
+
+            <Grid
+            item
+            container
             direction={"row"}
             justifyContent={"center"}
             alignItems={"center"}
-            mt={15}
-        >
-        
-            <Grid item  sx={{}}>  
+            >
+            <Grid item sx={{}}>  
                 {props.props.totalBalls.yellow &&
                 <DragDropContainer targetKey="foo" dragData={{points: 2, amount:1, type: "colors", ball: "yellow"}} >
                 <img className="img"  src={yellow}alt="yellow"></img>
@@ -51,7 +67,7 @@ export default function SnookerTable(props) {
                 }
 
             </Grid>
-
+            </Grid>
         </Grid>
 
         {/* container for all other balls than yellow, brown or green */}

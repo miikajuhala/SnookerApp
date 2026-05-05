@@ -48,6 +48,8 @@ const getOpponentSetter = (player, setPlayer1, setPlayer2) => player.id === 1 ? 
 //TODO: Pirun siisti jos mukaan embedded browseriin sääntösivu joltai netisivulta
 
 export default function Snooker(props) {
+    const player1Turn = props.rules.enforced && props.rules.activePlayerId === props.player1.id;
+    const player2Turn = props.rules.enforced && props.rules.activePlayerId === props.player2.id;
 
     
 
@@ -69,9 +71,10 @@ export default function Snooker(props) {
         }
     };
 
-    const showMessage = (message) => {
+    const showMessage = (message, severity = "success") => {
         props.setOpen(false);
         props.setOpen(true);
+        props.setMsgSeverity(severity);
         props.setMsg(message);
     };
 
@@ -79,7 +82,7 @@ export default function Snooker(props) {
 
     const endVisit = () => {
         if (!props.rules.enforced) {
-            showMessage("Turn tracking is only available when Enforce Rules is on");
+            showMessage("Turn tracking is only available when Enforce Rules is on", "warning");
             return;
         }
 
@@ -120,7 +123,7 @@ export default function Snooker(props) {
             setplayer({...player, fouls: player.fouls + 1});
             setOpponent({...opponent, points: opponent.points + foulPoints});
             props.setRules({...props.rules, activePlayerId: opponent.id});
-            showMessage(message+" Foul: "+foulPoints+" points to "+opponent.name);
+            showMessage(message+" Foul: "+foulPoints+" points to "+opponent.name, "warning");
         }
 
         if(props.rules.enforced){
@@ -128,7 +131,7 @@ export default function Snooker(props) {
             const activePlayer = getActivePlayer();
 
             if(player.id !== activePlayer.id){
-                showMessage("It is "+activePlayer.name+"'s turn. End the visit first if no ball was potted.");
+                showMessage("It is "+activePlayer.name+"'s turn. End the visit first if no ball was potted.", "warning");
                 return
             }
 
@@ -221,6 +224,7 @@ export default function Snooker(props) {
         if(shot.type==="reds"){
             if(props.totalBalls.reds <= 0){
                 props.setOpen(true)
+                props.setMsgSeverity("warning")
                 props.setMsg("No reds left on table")
                 return
             }
@@ -246,6 +250,7 @@ export default function Snooker(props) {
         else if(shot.type==="colors" && props.totalBalls.reds<=0){
             if(!props.totalBalls[shot.ball]){
                 props.setOpen(true)
+                props.setMsgSeverity("warning")
                 props.setMsg(shot.ball+" is already off the table")
                 return
             }
@@ -269,6 +274,7 @@ export default function Snooker(props) {
 
     props.setOpen(false);
     props.setOpen(true)
+    props.setMsgSeverity("success")
     props.setMsg(shot.points+" points added to "+player.name)
         
     }
@@ -288,7 +294,7 @@ export default function Snooker(props) {
         
             {/* player 1 target */}
             <Grid  item xs={1.33333} sm={3.15} xl={4.5} sx={styles.targetContainer}> 
-                <Paper class="sivupaneeli" elevation={20} sx={{bgcolor: styles.targetContainer.bg}}>
+                <Paper className={`sivupaneeli ${player1Turn ? "active-player-dropzone" : ""}`} elevation={20} sx={{bgcolor: styles.targetContainer.bg}}>
                     <DropTarget 
                         targetKey="foo" 
                         onHit={(e)=>handleHit(e, props.player1, props.setPlayer1)}>
@@ -299,13 +305,13 @@ export default function Snooker(props) {
 
             {/*Snooker table component containing draggable balls  */}
             <Grid item  xs={9.33} sm={5.7} xl={3} sx={{height:500}} style={styles.paperContainer}>
-                <SnookerTable totalBalls={props.totalBalls} props={props} ></SnookerTable>
+                <SnookerTable totalBalls={props.totalBalls} props={props} onEndVisit={endVisit}></SnookerTable>
             </Grid>
             
             
             {/* player 2 target */}
             <Grid item xs={1.33} sm={3.15} xl={4.5} sx={styles.targetContainer}>
-                <Paper class="sivupaneeli" elevation={20} sx={{bgcolor: styles.targetContainer.bg}}>
+                <Paper className={`sivupaneeli ${player2Turn ? "active-player-dropzone" : ""}`} elevation={20} sx={{bgcolor: styles.targetContainer.bg}}>
                     <DropTarget 
                         targetKey="foo" 
                         onHit={(e)=>{handleHit(e, props.player2, props.setPlayer2)}}>

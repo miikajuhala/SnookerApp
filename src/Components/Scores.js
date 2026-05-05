@@ -69,9 +69,6 @@ export default function Scores(props) {
                                     <Typography variant="caption" display="block">
                                         Turn: {activePlayerName} | Next: {props.requiredBall}
                                     </Typography>
-                                    <button className="paper-btn-fouls" onClick={props.onEndVisit}>
-                                        No Pot / End Visit
-                                    </button>
                                 </>
                             }
                         </Paper>

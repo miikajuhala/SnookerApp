@@ -8,11 +8,10 @@ import Snooker from './Components/Snooker';
 import Results from './Components/Results';
 import BottomNavigation1 from './Components/BottomNavigation1';
 import Settings from './Components/Settings';
-import { IconButton, Snackbar } from '@mui/material';
+import { Snackbar } from '@mui/material';
 import MuiAlert from '@mui/material/Alert';
 import { confirmAlert } from 'react-confirm-alert'; 
 import 'react-confirm-alert/src/react-confirm-alert.css'
-import CloseIcon from '@mui/icons-material/Close';
 import Helmet from 'react-helmet';
 import { gameStorageService } from './gameStorageService';
 // import * as all from 'react-paper-css';
@@ -53,6 +52,7 @@ function App() {
 
   const [open, setOpen] = React.useState(false)
   const [msg, setMsg] =  React.useState('')
+  const [msgSeverity, setMsgSeverity] = React.useState('success')
 
 
    //Snookers infromation stored here during game
@@ -90,10 +90,12 @@ function App() {
         "activePlayerId": rules.activePlayerId
       });
       setOpen(true);
+      setMsgSeverity("success");
       setMsg("Save successfull");
     } catch (error) {
       console.log(error);
       setOpen(true);
+      setMsgSeverity("warning");
       setMsg("Error saving game");
     }
   }
@@ -115,6 +117,7 @@ function App() {
             setPlayer2({...player2, points: 0, fouls: 0})
             setRules({enforced: false, activePlayerId: 1})
             setOpen(true)
+            setMsgSeverity("success")
             setMsg("Restarted")
             
           }
@@ -131,6 +134,7 @@ function App() {
    const undoRecent = ()=>{ 
       if(!undo.totalBalls || !undo.player1 || !undo.player2){
         setOpen(true)
+        setMsgSeverity("warning")
         setMsg("Nothing to undo")
         return
       }
@@ -143,6 +147,7 @@ function App() {
       setundo(initialUndo)
       //inform user after undo
       setOpen(true)
+      setMsgSeverity("success")
       setMsg("Undo success")
    }
 
@@ -157,6 +162,7 @@ function App() {
       enforced: !rules.enforced,
     })
     setOpen(true)
+    setMsgSeverity("success")
     setMsg(!rules.enforced ? "Rules enforced" : "Arcade mode")
    }
   
@@ -164,20 +170,6 @@ function App() {
   const Alert = React.forwardRef(function Alert(props, ref) {
     return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
   });
-
-  //snackbar
-  const action = (
-    <React.Fragment>
-      <IconButton
-        size="small"
-        aria-label="close"
-        color="inherit"
-        onClick={()=>setOpen(false)}
-      >
-        <CloseIcon fontSize="small" />
-      </IconButton>
-    </React.Fragment>
-)
 
   return (
     
@@ -194,8 +186,8 @@ function App() {
       <Routes>
           <Route path="/login"  element={<Login />}></Route>
           <Route path="/" element={<Mainpage /> }></Route>
-          <Route path="/snooker"  element={<Snooker totalBalls={totalBalls} settotalBalls={settotalBalls} undo={undo} setundo={setundo} player1={player1} setPlayer1={setPlayer1} player2={player2} setPlayer2={setPlayer2} rules={rules} setRules={setRules} toggleRuleEnforcement={toggleRuleEnforcement} restartGame={restartGame} undoRecent={undoRecent} setOpen={setOpen} setMsg={setMsg} saveGame={saveGame}/> }> </Route>
-          <Route path="/results"  element={<Results settotalBalls={settotalBalls} setundo={setundo} setPlayer1={setPlayer1} setPlayer2={setPlayer2} setRules={setRules} setOpen={setOpen} setMsg={setMsg}/>}></Route>
+          <Route path="/snooker"  element={<Snooker totalBalls={totalBalls} settotalBalls={settotalBalls} undo={undo} setundo={setundo} player1={player1} setPlayer1={setPlayer1} player2={player2} setPlayer2={setPlayer2} rules={rules} setRules={setRules} toggleRuleEnforcement={toggleRuleEnforcement} restartGame={restartGame} undoRecent={undoRecent} setOpen={setOpen} setMsg={setMsg} setMsgSeverity={setMsgSeverity} saveGame={saveGame}/> }> </Route>
+          <Route path="/results"  element={<Results settotalBalls={settotalBalls} setundo={setundo} setPlayer1={setPlayer1} setPlayer2={setPlayer2} setRules={setRules} setOpen={setOpen} setMsg={setMsg} setMsgSeverity={setMsgSeverity}/>}></Route>
           <Route path="/settings" element={<Settings />}></Route>
       </Routes>
       
@@ -210,11 +202,26 @@ function App() {
         lenght={13}
         open={open}
         anchorOrigin={{ vertical:"bottom", horizontal:"center" }}
-        autoHideDuration={2000}
+        autoHideDuration={msgSeverity === "warning" ? 4000 : 2000}
         onClose={()=>setOpen(false)}
-        message={<Alert severity="success">{msg}</Alert>}
-        action={action}
-      />
+      >
+        <Alert
+          severity={msgSeverity}
+          icon={false}
+          sx={{
+            minWidth: 280,
+            maxWidth: "calc(100vw - 32px)",
+            alignItems: "center",
+            justifyContent: "center",
+            "& .MuiAlert-message": {
+              flex: 1,
+              textAlign: "center",
+            },
+          }}
+        >
+          {msg}
+        </Alert>
+      </Snackbar>
 
  
   

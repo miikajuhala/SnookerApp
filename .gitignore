@@ -21,3 +21,17 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+/.vs/SnookerApp/CopilotIndices/17.14.1561.44479/CodeChunks.db
+/.vs/slnx.sqlite
+*.sqlite-journal
+*.vsidx
+/.vs/SnookerApp/CopilotIndices/17.14.1561.44479/SemanticSymbols.db-shm
+/.vs/SnookerApp/CopilotIndices/17.14.1561.44479/SemanticSymbols.db-wal
+/.vs/SnookerApp/CopilotIndices/17.14.1561.44479/SemanticSymbols.db
+/.vs/SnookerApp/CopilotIndices/17.14.1561.44479/CodeChunks.db-shm
+/.vs/SnookerApp/CopilotIndices/17.14.1561.44479/CodeChunks.db-wal
+/.vs/SnookerApp/CopilotIndices/17.14.1661.41761
+/.vs/SnookerApp/v17/.wsuo
+/.vs/SnookerApp/v17/DocumentLayout.json
+/.vs/SnookerApp/v17/DocumentLayout.backup.json
+/.vs/VSWorkspaceState.json

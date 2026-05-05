@@ -1,32 +1,67 @@
 
 import React from "react";
-
-import {useNavigate} from "react-router-dom";
-import { Stack } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { gameStorageService } from "../gameStorageService";
 
 
 export default function Mainpage() {
+    const navigate = useNavigate();
+    const [savedGames, setSavedGames] = React.useState([]);
 
-    let Navigate = useNavigate();
+    React.useEffect(() => {
+        setSavedGames(gameStorageService.getGames());
+    }, []);
+
+    const latestGame = savedGames[0];
+    const latestGameLabel = latestGame
+        ? `${latestGame.player1} ${latestGame.player1Score} - ${latestGame.player2Score} ${latestGame.player2}`
+        : "No saved frames";
 
     return (
-      <div>
-      
-    {/* <Container fixed class="bg1">  */}
-   
-    <Stack 
-      direction="column"
-      justifyContent="center"
-      alignItems="center"
-      spacing={4}
-    >
-        <div class="otsikko">Snooker</div>
-        <input onClick={()=>Navigate("/snooker")}  type="button" class="paper-btn-menu textfont h1"  value="Snooker"/>
-        <input onClick={()=>Navigate("/results")} type="button" class="paper-btn-menu textfont h1" value="History"/>
-    </Stack>
+        <main className="mainpage-shell">
+            <section className="mainpage-hero" aria-labelledby="mainpage-title">
+                <div className="mainpage-content">
+                    {/*<p className="mainpage-kicker">Snooker scorekeeper</p>*/}
+                    <h1 id="mainpage-title">Snooker</h1>
 
-    
-    {/* </Container> */}
-    </div>
+                    <div className="mainpage-actions">
+                        <button
+                            className="mainpage-action mainpage-action-primary"
+                            type="button"
+                            onClick={() => navigate("/snooker")}
+                        >
+                            <span className="mainpage-action-mark mainpage-action-mark-red" aria-hidden="true" />
+                            <span>
+                                <strong>New frame</strong>
+                                <small>Open scorer</small>
+                            </span>
+                        </button>
+
+                        <button
+                            className="mainpage-action"
+                            type="button"
+                            onClick={() => navigate("/results")}
+                        >
+                            <span className="mainpage-action-mark mainpage-action-mark-black" aria-hidden="true" />
+                            <span>
+                                <strong>History</strong>
+                                <small>Saved frames</small>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div className="mainpage-stats" aria-label="Saved game overview">
+                        <div>
+                            <span>Saved frames</span>
+                            <strong>{savedGames.length}</strong>
+                        </div>
+                        <div>
+                            <span>Latest</span>
+                            <strong>{latestGameLabel}</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
     )
 }

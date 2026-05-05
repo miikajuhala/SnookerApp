@@ -605,6 +605,38 @@ button,
   border-width: 2px;
 }
 
+.active-player-dropzone {
+  border-color: #6c844d;
+  box-shadow: 0 0 0 3px rgba(108, 132, 77, 0.3), 15px 28px 25px -18px rgba(0, 0, 0, 0.2);
+}
+
+.active-player-dropzone .my_target {
+  background-color: #d0dbc2;
+}
+
+.active-player-dropzone.highlighted .my_target,
+.active-player-dropzone .highlighted .my_target,
+.highlighted .active-player-dropzone .my_target {
+  background-color: #22c24a;
+}
+
+.foul-highlight-panel {
+  background-color: #f0cbc9;
+  border: 2px solid #a7342d;
+  color: #7f2722;
+}
+
+.foul-title-panel {
+  padding: 0.1rem 0.5rem;
+}
+
+.foul-highlight-text {
+  color: #7f2722;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .accordion{
   color: var(--primary);
   border-color: #41403e;
@@ -941,6 +973,190 @@ button.btn-muted-outline:hover:active,
 .paper-btn.btn-muted-outline:hover:active,
 [type=button].btn-muted-outline:hover:active {
   background-color: #caced1;
+}
+
+/* Main page */
+.mainpage-shell {
+  min-height: calc(100vh - 72px);
+  padding: 46px 24px 112px;
+  background:
+    linear-gradient(180deg, rgba(248, 240, 226, 0.96), rgba(242, 232, 211, 0.96)),
+    #f8f0e2;
+  color: #17231f;
+}
+
+.mainpage-hero {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.mainpage-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.mainpage-kicker {
+  margin: 0;
+  color: #7a6235;
+  font-family: "Patrick Hand SC", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.mainpage-content h1 {
+  margin: 0;
+  color: #102a24;
+  font-family: "Patrick Hand SC", sans-serif;
+  font-size: 4.8rem;
+  line-height: 0.95;
+  text-align: center;
+}
+
+.mainpage-stats {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.mainpage-stats div {
+  min-height: 124px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border: 1px solid #d9cda9;
+  border-top: 5px solid #ba9a50;
+  border-radius: 8px;
+  background: #fffdf8;
+  box-shadow: 0 12px 26px rgba(46, 36, 18, 0.08);
+}
+
+.mainpage-stats span,
+.mainpage-action small {
+  display: block;
+  color: #746b5d;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.mainpage-stats strong {
+  display: block;
+  margin-top: 12px;
+  color: #17231f;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mainpage-stats div:first-child strong {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.mainpage-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 2px;
+  width: 100%;
+}
+
+button.mainpage-action {
+  width: 100%;
+  min-height: 142px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  border: 1px solid #cbbf9e;
+  border-radius: 8px;
+  background: #fffdf8;
+  box-shadow: 0 18px 36px rgba(46, 36, 18, 0.14);
+  color: #17231f;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+
+button.mainpage-action:hover {
+  transform: translateY(2px);
+  border-color: #ba9a50;
+  box-shadow: 0 10px 22px rgba(46, 36, 18, 0.14);
+}
+
+button.mainpage-action:focus {
+  border-color: #ba9a50;
+  box-shadow: 0 0 0 3px rgba(186, 154, 80, 0.28);
+}
+
+button.mainpage-action strong {
+  display: block;
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+button.mainpage-action.mainpage-action-primary {
+  border-color: #0d3f32;
+  background: #0d3f32;
+  color: #ffffff;
+  box-shadow: 0 18px 36px rgba(13, 63, 50, 0.24);
+}
+
+button.mainpage-action.mainpage-action-primary small {
+  color: #d6e8df;
+}
+
+.mainpage-action-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  box-shadow: inset -7px -8px 12px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.mainpage-action-mark-red {
+  background: #b8202e;
+}
+
+.mainpage-action-mark-black {
+  background: #111111;
+}
+
+@media only screen and (max-width: 780px) {
+  .mainpage-shell {
+    padding: 32px 18px 100px;
+  }
+
+  .mainpage-hero {
+    width: 100%;
+  }
+
+  .mainpage-content h1 {
+    font-size: 3.4rem;
+  }
+
+  .mainpage-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .mainpage-actions {
+    grid-template-columns: 1fr;
+  }
+
+  button.mainpage-action {
+    min-height: 116px;
+    padding: 22px;
+  }
 }
 
 
