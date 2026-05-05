@@ -2,7 +2,7 @@
 import React from "react";
 import {Link} from "react-router-dom";
 import {FcAbout} from 'react-icons/fc';
-import { Button, Grid } from "@mui/material";
+import { Grid } from "@mui/material";
 
 export default function Menu(props) {
     return (
@@ -12,8 +12,8 @@ export default function Menu(props) {
         
         <Grid container  align="center" justifyContent= "left" alignItems = "left" style={{marginLeft: 20}}>
             <Link style={{paddingRight: 40}} to="/"> <FcAbout  size={30} color="primary"/> </Link>
-            {!props.logged &&  <Link style={{paddingRight: 40}} to="/login">Login </Link>}
-            {props.logged && <Button onClick={props.logout}>Logout</Button>}
+            <Link style={{paddingRight: 40}} to="/snooker">Snooker</Link>
+            <Link style={{paddingRight: 40}} to="/results">History</Link>
         </Grid>
         </div>
 

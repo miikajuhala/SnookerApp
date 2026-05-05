@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Box, Container, Paper, Typography } from "@mui/material";
-import axios from "axios";
+import { gameStorageService } from "../gameStorageService";
 import Accordion from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
@@ -14,33 +14,46 @@ export default function Results(props) {
 
     //storing frames
     const [frames, setFrames] = React.useState([]);
-    const id = sessionStorage.getItem("userId");
     const navi = useNavigate()
 
-    React.useEffect(() => {getFrames()},);
+    React.useEffect(() => {getFrames()}, []);
 
 
     const getFrames = () =>{
-        axios.get("https://snookerserver.herokuapp.com/api/users/"+id+"/frames" ,{
-            
-        headers:{"Authorization": sessionStorage.getItem("jwt")},
-        })
-        .then(res => {
-            console.log(frames);
-            console.log(res.data._embedded.frames);
-            //reverse to display newest first
-            setFrames(res.data._embedded.frames.reverse());
-        })
+        const games = gameStorageService.getGames();
+        setFrames(games);
+    }
+
+    const deleteGame = (gameId) => {
+        gameStorageService.deleteGame(gameId);
+        getFrames();
+        props.setOpen(true);
+        props.setMsg("Game deleted");
     }
 
     
     //
      const continueGame =(i)=>{
-        console.log(frames[i].reds)
-        props.settotalBalls({reds: frames[i].reds, colors: frames[i].colors, yellow: frames[i].yellow, green: frames[i].green, brown: frames[i].brown, blue: frames[i].blue, pink: frames[i].pink, black: frames[i].black })
-        props.setundo({recentBall:"", recentPlayer:null, recentPoints:0, setRecentPlayer: null})
-        props.setPlayer1({id: 1,  name: frames[i].player1, points: frames[i].player1Score, fouls: 0})
-        props.setPlayer2({id: 1,  name: frames[i].player2, points: frames[i].player2Score, fouls: 0});
+        const frame = frames[i];
+        props.settotalBalls({
+            reds: frame.reds,
+            colors: frame.colors ?? 6,
+            yellow: frame.yellow,
+            green: frame.green,
+            brown: frame.brown,
+            blue: frame.blue,
+            pink: frame.pink,
+            black: frame.black,
+            lastRedNeedsColor: frame.lastRedNeedsColor ?? false,
+            nextShot: frame.nextShot ?? "red"
+        })
+        props.setundo({totalBalls: null, player1: null, player2: null})
+        props.setPlayer1({id: 1,  name: frame.player1, points: frame.player1Score, fouls: frame.player1Fouls ?? 0})
+        props.setPlayer2({id: 2,  name: frame.player2, points: frame.player2Score, fouls: frame.player2Fouls ?? 0});
+        props.setRules({
+            enforced: frame.rulesEnforced ?? false,
+            activePlayerId: frame.activePlayerId ?? 1
+        });
         navi("/snooker")
      }
     
@@ -51,16 +64,18 @@ export default function Results(props) {
     <Container>
 
         <Paper sx={{marginBottom:3, marginTop:2}}>
-            <h1 className="text">Saved Games</h1>
+            <h1 className="text">Game History</h1>
         </Paper>
-        
-         {/* <Typography>  </Typography>             
-                <Typography> {frame.player2}: {frame.player2Score}</Typography>
-                <Typography sx={{textAlign:"right",}}> {frame.player2}: {frame.player2Score}</Typography> */}
+
        <Box marginBottom={20}>        
+        {frames.length === 0 &&
+            <Paper sx={{ padding: 3, textAlign: "center" }}>
+                <Typography>No saved games yet.</Typography>
+            </Paper>
+        }
         {frames.map((frame, index) => 
         
-        <Accordion key={index} className="accordion">
+        <Accordion key={frame.id ?? index} className="accordion">
         <AccordionSummary 
           expandIcon={<ExpandMoreIcon />}
           aria-controls="panel1a-content"
@@ -72,12 +87,10 @@ export default function Results(props) {
         <AccordionDetails className="accordion2">
         
             <Typography>
-                {   
-                frame.name +"  |  reds on table: "+frame.reds
-                }
+                {new Date(frame.timestamp).toLocaleString()} | reds on table: {frame.reds}
             </Typography>
             <button className="paper-btn-results" onClick={()=>continueGame(index)}>Continue game</button>
-            <button className="paper-btn-results" onClick={()=>alert("game delete todo")}>Delete</button>
+            <button className="paper-btn-results" onClick={()=>deleteGame(frame.id)}>Delete</button>
         </AccordionDetails>
         </Accordion>
         

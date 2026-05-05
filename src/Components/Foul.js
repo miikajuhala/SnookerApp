@@ -1,5 +1,5 @@
 
-import { Button, Grid, Modal, Paper, TextField, Typography } from "@mui/material";
+import { Grid, Modal, Paper, TextField, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import React from "react";
 import { DragDropContainer} from 'react-drag-drop-container';
@@ -8,7 +8,6 @@ import white from "../assets/White50.png"
 
 export default function Foul(props) {
     const [open, setOpen] = React.useState(false);
-    //todo: if not logged, inform before opening modal
     const handleOpen = () => setOpen(true);
     const handleClose = () => setOpen(false);
 
@@ -44,54 +43,57 @@ export default function Foul(props) {
             fontWeight: 'medium',
     }}>
 
-            {/* Fouls */}
-            {/* <Grid item xs={12}>
-                Fouls
-            </Grid> */}
-            
-            <Grid item xs={2} >
-                <DragDropContainer targetKey="foo" dragData={{points: 4, amount:1, type: "foul"}} >
-                    <Paper elevation={6} sx={{minWidth:55}}>
-                        <Typography variant="overline" display="block" gutterBottom >
-                        +4
-                        </Typography>
-                    </Paper>
-                </DragDropContainer>
-            </Grid>
-            <Grid item xs={2}>
-                <DragDropContainer targetKey="foo" dragData={{points: 5, amount:1, type: "foul"}} >
-                    <Paper elevation={6}  sx={{minWidth:55}}>
-                        <Typography variant="overline" display="block" gutterBottom>
-                        +5
-                        </Typography>
-                    </Paper>
-                </DragDropContainer>
+            <Grid item xs={12} sx={{mb: 1}}>
+                <Paper elevation={3} sx={{padding: 1, textAlign: "center"}}>
+                    <Typography variant="caption" display="block">
+                        Drag foul points to the player who fouled
+                    </Typography>
+                </Paper>
             </Grid>
 
+                <Grid item xs={2} >
+                    <DragDropContainer targetKey="foo" dragData={{points: 4, amount:1, type: "foul"}} >
+                        <Paper elevation={6} sx={{minWidth:55}}>
+                            <Typography variant="overline" display="block" gutterBottom >
+                            +4
+                            </Typography>
+                        </Paper>
+                    </DragDropContainer>
+                </Grid>
                 <Grid item xs={2}>
-                    <DragDropContainer targetKey="foo" dragData={{points: 4, amount:1, type: "foul", ball: "white"}} >
-                        <img className="img"  src={white} alt="white"></img>
+                    <DragDropContainer targetKey="foo" dragData={{points: 5, amount:1, type: "foul"}} >
+                        <Paper elevation={6}  sx={{minWidth:55}}>
+                            <Typography variant="overline" display="block" gutterBottom>
+                            +5
+                            </Typography>
+                        </Paper>
                     </DragDropContainer>
                 </Grid>
 
-            <Grid item xs={2}>
-                <DragDropContainer targetKey="foo" dragData={{points: 6, amount:1,type: "foul"}} >
-                    <Paper elevation={6}  sx={{minWidth:55}}>
-                        <Typography variant="overline" display="block" gutterBottom>
-                        +6
-                        </Typography>
-                    </Paper>
-                </DragDropContainer>
-            </Grid>
-            <Grid item xs={2}>
-                <DragDropContainer targetKey="foo" dragData={{points: 7, amount:1, type: "foul"}} >
-                    <Paper elevation={6}  sx={{minWidth:55}}>
-                        <Typography variant="overline" display="block" gutterBottom>
-                        +7
-                        </Typography>
-                    </Paper>
-                </DragDropContainer>
-            </Grid>
+                    <Grid item xs={2}>
+                        <DragDropContainer targetKey="foo" dragData={{points: 4, amount:1, type: "foul", ball: "white"}} >
+                            <img className="img"  src={white} alt="white"></img>
+                        </DragDropContainer>
+                    </Grid>
+
+                <Grid item xs={2}>
+                    <DragDropContainer targetKey="foo" dragData={{points: 6, amount:1,type: "foul"}} >
+                        <Paper elevation={6}  sx={{minWidth:55}}>
+                            <Typography variant="overline" display="block" gutterBottom>
+                            +6
+                            </Typography>
+                        </Paper>
+                    </DragDropContainer>
+                </Grid>
+                <Grid item xs={2}>
+                    <DragDropContainer targetKey="foo" dragData={{points: 7, amount:1, type: "foul"}} >
+                        <Paper elevation={6}  sx={{minWidth:55}}>
+                            <Typography variant="overline" display="block" gutterBottom>
+                            +7
+                            </Typography>
+                        </Paper>
+                    </DragDropContainer>
+                </Grid>
 
 
             

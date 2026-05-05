@@ -7,6 +7,41 @@ import table2 from "./table2.png"
 import Foul from "./Foul";
 import Scores from "./Scores";
 
+const finalColorOrder = ["yellow", "green", "brown", "blue", "pink", "black"];
+
+const getNextFinalColor = (balls) => finalColorOrder.find((ball) => balls[ball]);
+
+const getRequiredBallText = (balls) => {
+    if (balls.reds > 0 && balls.nextShot === "red") {
+        return "red";
+    }
+
+    if (balls.reds > 0 && balls.nextShot === "color") {
+        return "any color";
+    }
+
+    if (balls.lastRedNeedsColor) {
+        return "color after last red";
+    }
+
+    return getNextFinalColor(balls) || "frame complete";
+};
+
+const getNextShotAfterVisitEnds = (balls) => {
+    if (balls.reds > 0) {
+        return "red";
+    }
+
+    if (balls.lastRedNeedsColor) {
+        return "color";
+    }
+
+    return "finalColor";
+};
+
+const getOpponent = (player, player1, player2) => player.id === player1.id ? player2 : player1;
+
+const getOpponentSetter = (player, setPlayer1, setPlayer2) => player.id === 1 ? setPlayer2 : setPlayer1;
 
 
 
@@ -34,50 +69,207 @@ export default function Snooker(props) {
         }
     };
 
+    const showMessage = (message) => {
+        props.setOpen(false);
+        props.setOpen(true);
+        props.setMsg(message);
+    };
+
+    const getActivePlayer = () => props.rules.activePlayerId === props.player1.id ? props.player1 : props.player2;
+
+    const endVisit = () => {
+        if (!props.rules.enforced) {
+            showMessage("Turn tracking is only available when Enforce Rules is on");
+            return;
+        }
+
+        const activePlayer = getActivePlayer();
+        const opponent = getOpponent(activePlayer, props.player1, props.player2);
+        const nextBalls = {
+            ...props.totalBalls,
+            nextShot: getNextShotAfterVisitEnds(props.totalBalls),
+        };
+
+        props.setundo({
+            totalBalls: props.totalBalls,
+            player1: props.player1,
+            player2: props.player2,
+            rules: props.rules,
+        });
+        props.settotalBalls(nextBalls);
+        props.setRules({...props.rules, activePlayerId: opponent.id});
+        showMessage("No ball potted. Turn: "+opponent.name+". Next: "+getRequiredBallText(nextBalls));
+    };
+
     // Handles hits to players DnD score areas
     const handleHit =(e, player, setplayer)=>{
+        const shot = e.dragData;
+        const undoState = {
+            totalBalls: props.totalBalls,
+            player1: props.player1,
+            player2: props.player2,
+            rules: props.rules,
+        };
+        const addPoints = () => setplayer({...player, points: player.points + shot.points});
+        const applyFoul = (message, points = shot.points) => {
+            const opponent = getOpponent(player, props.player1, props.player2);
+            const setOpponent = getOpponentSetter(player, props.setPlayer1, props.setPlayer2);
+            const foulPoints = Math.max(4, points || 4);
 
-        
-        //if red ball, -1 red ball and add score for player
-        if(e.dragData.type==="reds"){
-            props.setundo({...props.undo, recentBall: "reds", recentPlayer: player, recentPoints: player.points, setRecentPlayer: setplayer})
-            props.settotalBalls({...props.totalBalls, reds: props.totalBalls.reds-1})
-            setplayer({...player, points: player.points + 1 })
-           
-            
-        }
-        //if type colors, and still 1 or more reds on table, add points and keep colorball on table
-        if(e.dragData.type==="colors" && props.totalBalls.reds>=1){
-            props.setundo({recentBall: e.dragData.ball, recentPlayer: player, recentPoints: player.points, setRecentPlayer: setplayer})
-            setplayer({...player, points: player.points + e.dragData.points  })
-            
+            props.setundo(undoState);
+            setplayer({...player, fouls: player.fouls + 1});
+            setOpponent({...opponent, points: opponent.points + foulPoints});
+            props.setRules({...props.rules, activePlayerId: opponent.id});
+            showMessage(message+" Foul: "+foulPoints+" points to "+opponent.name);
         }
 
-        //if type colors, and 0 reds on table, add score and take out the color ball
-        if(e.dragData.type==="colors" && props.totalBalls.reds<=0){
-           
-            //if recent ball was red and same player color ball stays
-            if(props.undo.recentBall==="reds" && props.undo.recentPlayer.name===player.name){
-            props.setundo({recentBall: e.dragData.ball, recentPlayer: player, recentPoints: player.points, setRecentPlayer: setplayer})
+        if(props.rules.enforced){
+            const nextRequired = getRequiredBallText(props.totalBalls);
+            const activePlayer = getActivePlayer();
+
+            if(player.id !== activePlayer.id){
+                showMessage("It is "+activePlayer.name+"'s turn. End the visit first if no ball was potted.");
+                return
             }
-            else props.settotalBalls({...props.totalBalls, [e.dragData.ball]: false, colors: props.totalBalls.colors-1})
-            
-            props.setundo({recentBall: e.dragData.ball, recentPlayer: player, recentPoints: player.points, setRecentPlayer: setplayer})
-            
-            setplayer({...player, points: player.points + e.dragData.points  })
+
+            if(shot.type==="foul"){
+                applyFoul(player.name+" committed a foul", shot.points);
+                return
+            }
+
+            if(shot.type==="reds"){
+                if(props.totalBalls.reds <= 0 || props.totalBalls.nextShot !== "red"){
+                    applyFoul("Wrong ball. Next legal ball is "+nextRequired, shot.points);
+                    return
+                }
+
+                const reds = props.totalBalls.reds - 1;
+                props.setundo(undoState)
+                props.settotalBalls({
+                    ...props.totalBalls,
+                    reds,
+                    lastRedNeedsColor: reds === 0,
+                    nextShot: "color",
+                })
+                addPoints()
+                props.setRules({...props.rules, activePlayerId: player.id})
+                showMessage(shot.points+" point added to "+player.name+". Next: color")
+                return
+            }
+
+            if(shot.type==="colors" && props.totalBalls.reds > 0){
+                if(props.totalBalls.nextShot !== "color"){
+                    applyFoul("Wrong ball. Next legal ball is "+nextRequired, shot.points);
+                    return
+                }
+
+                props.setundo(undoState)
+                props.settotalBalls({
+                    ...props.totalBalls,
+                    lastRedNeedsColor: false,
+                    nextShot: "red",
+                })
+                addPoints()
+                props.setRules({...props.rules, activePlayerId: player.id})
+                showMessage(shot.points+" points added to "+player.name+". Next: red")
+                return
+            }
+
+            if(shot.type==="colors" && props.totalBalls.reds <= 0){
+                if(!props.totalBalls[shot.ball]){
+                    applyFoul(shot.ball+" is already off the table", shot.points);
+                    return
+                }
+
+                if(props.totalBalls.lastRedNeedsColor){
+                    props.setundo(undoState)
+                    props.settotalBalls({
+                        ...props.totalBalls,
+                        lastRedNeedsColor: false,
+                        nextShot: "finalColor",
+                    })
+                    addPoints()
+                    props.setRules({...props.rules, activePlayerId: player.id})
+                    showMessage(shot.points+" points added to "+player.name+". Next: "+getNextFinalColor(props.totalBalls))
+                    return
+                }
+
+                const nextFinalColor = getNextFinalColor(props.totalBalls);
+                if(shot.ball !== nextFinalColor){
+                    applyFoul("Wrong ball. Next legal ball is "+nextFinalColor, shot.points);
+                    return
+                }
+
+                props.setundo(undoState)
+                props.settotalBalls({
+                    ...props.totalBalls,
+                    [shot.ball]: false,
+                    colors: props.totalBalls.colors-1,
+                    nextShot: "finalColor",
+                })
+                addPoints()
+                props.setRules({...props.rules, activePlayerId: player.id})
+                const nextBall = getNextFinalColor({...props.totalBalls, [shot.ball]: false});
+                showMessage(shot.points+" points added to "+player.name+(nextBall ? ". Next: "+nextBall : ". Frame complete"))
+                return
+            }
+
+            return
+        }
+
+        //if red ball, -1 red ball and add score for player
+        if(shot.type==="reds"){
+            if(props.totalBalls.reds <= 0){
+                props.setOpen(true)
+                props.setMsg("No reds left on table")
+                return
+            }
+
+            const reds = props.totalBalls.reds - 1;
+            props.setundo(undoState)
+            props.settotalBalls({
+                ...props.totalBalls,
+                reds,
+                lastRedNeedsColor: reds === 0,
+                nextShot: "color",
+            })
+            addPoints()
+        }
+
+        //if type colors, and still 1 or more reds on table, add points and keep colorball on table
+        else if(shot.type==="colors" && props.totalBalls.reds>=1){
+            props.setundo(undoState)
+            addPoints()
+        }
+
+        //if type colors, and 0 reds on table, score the final post-red color or clear colors
+        else if(shot.type==="colors" && props.totalBalls.reds<=0){
+            if(!props.totalBalls[shot.ball]){
+                props.setOpen(true)
+                props.setMsg(shot.ball+" is already off the table")
+                return
+            }
+
+            const isFinalPostRedColor = props.totalBalls.lastRedNeedsColor;
+            props.setundo(undoState)
+            props.settotalBalls({
+                ...props.totalBalls,
+                [shot.ball]: isFinalPostRedColor ? true : false,
+                colors: isFinalPostRedColor ? props.totalBalls.colors : props.totalBalls.colors-1,
+                lastRedNeedsColor: false,
+                nextShot: isFinalPostRedColor ? "finalColor" : props.totalBalls.nextShot,
+            })
+            addPoints()
         }
         // if type foul, add points
-        if(e.dragData.type==="foul"){
-            props.setundo({recentBall: "foul", recentPlayer: player, recentPoints: player.points, setRecentPlayer: setplayer})
-            setplayer({...player, points: player.points + e.dragData.points  })
-                
+        else if(shot.type==="foul"){
+            props.setundo(undoState)
+            addPoints()
         }
 
     props.setOpen(false);
     props.setOpen(true)
-    props.setMsg(e.dragData.points+" points added to "+player.name)
-    console.log(props.totalBalls.reds)
-    console.log(props.player2.points)
+    props.setMsg(shot.points+" points added to "+player.name)
         
     }
 
@@ -88,7 +280,7 @@ export default function Snooker(props) {
     <Box sx={{minWidth:364}} >
             
         {/* Scores */}
-        <Scores props={props}></Scores>
+        <Scores props={props} requiredBall={getRequiredBallText(props.totalBalls)} onEndVisit={endVisit}></Scores>
 
         
         {/* snooker table, with draggable snookerballs */}
